@@ -69,3 +69,7 @@ write a new scenario, run it on its own, then save or download the
 ## Sponsored
 
 - [Webship](https://webship.co).
+
+## Sponsor
+
+This project is free and open source. If it helps your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps the Webship projects working with every new Drupal release.

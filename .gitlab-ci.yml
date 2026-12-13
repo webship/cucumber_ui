@@ -135,7 +135,7 @@ stylelint:
     - $CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT theme:install olivero claro -y
     - $CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT config:set system.theme default olivero -y
     - $CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT config:set system.theme admin claro -y
-    - $CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT php:eval '$n = \Drupal\node\Entity\Node::create(["type" => "page", "title" => "Welcome", "status" => 1]); $n->save(); \Drupal::configFactory()->getEditable("system.site")->set("page.front", "/node/" . $n->id())->save();'
+    - $CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT php:eval 'if (!\Drupal\node\Entity\NodeType::load("page")) { \Drupal\node\Entity\NodeType::create(["type" => "page", "name" => "Basic page"])->save(); } $n = \Drupal\node\Entity\Node::create(["type" => "page", "title" => "Welcome", "status" => 1]); $n->save(); \Drupal::configFactory()->getEditable("system.site")->set("page.front", "/node/" . $n->id())->save();'
     # Module install.
     - $CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT en cucumber_ui -y
     # Serve every library file separately so the asset scenarios can assert

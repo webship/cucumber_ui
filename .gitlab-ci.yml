@@ -130,6 +130,12 @@ stylelint:
         --account-pass="$DRUPAL_ADMIN_PASS"
         --site-name="Cucumber UI Test"
         -y
+    # Drupal 11.5 changed a fresh Standard site: the default admin theme everywhere, /admin/welcome as the
+    # front page and no /node view. Give the test site the front end a Standard site had up to Drupal 11.4.
+    - $CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT theme:install olivero claro -y
+    - $CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT config:set system.theme default olivero -y
+    - $CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT config:set system.theme admin claro -y
+    - $CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT php:eval '$n = \Drupal\node\Entity\Node::create(["type" => "page", "title" => "Welcome", "status" => 1]); $n->save(); \Drupal::configFactory()->getEditable("system.site")->set("page.front", "/node/" . $n->id())->save();'
     # Module install.
     - $CI_PROJECT_DIR/vendor/bin/drush --root=$CI_PROJECT_DIR/$_WEB_ROOT en cucumber_ui -y
     # Serve every library file separately so the asset scenarios can assert
